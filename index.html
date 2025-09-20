@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Validation</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .error { color: red; font-size: 14px; }
+    .success { color: green; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h2>Login Form</h2>
+  
+  <form id="myForm">
+    <label>Email:</label><br>
+    <input type="text" id="email"><br>
+    <small id="emailError" class="error"></small><br><br>
+    
+    <label>Password:</label><br>
+    <input type="password" id="password"><br>
+    <small id="passwordError" class="error"></small><br><br>
+    
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    const form = document.getElementById("myForm");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault(); // prevent form from reloading page
+      let valid = true;
+
+      // Email validation
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.value.match(emailPattern)) {
+        emailError.textContent = "Please enter a valid email";
+        valid = false;
+      } else {
+        emailError.textContent = "";
+      }
+
+      // Password validation
+      const passwordPattern = /^(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/;
+      if (!password.value.match(passwordPattern)) {
+        passwordError.textContent = "Password must be at least 8 chars, include a number & special char";
+        valid = false;
+      } else {
+        passwordError.textContent = "";
+      }
+
+      // Final check
+      if (valid) {
+        result.textContent = "Form submitted successfully!";
+        result.className = "success";
+      } else {
+        result.textContent = "";
+      }
+    });
+  </script>
+</body>
+</html>
